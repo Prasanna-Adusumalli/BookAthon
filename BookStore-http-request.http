@@ -1,0 +1,164 @@
+###login
+POST http://localhost:8080/account/login
+Content-Type: application/json
+
+{
+  "email": "pra1@gmail.com",
+  "password": "pra1"
+}
+
+<> 2024-01-13T164940.200.json
+<> 2024-01-13T095320.200.json
+<> 2024-01-13T041502.200.json
+
+### gives summary of all books
+GET http://localhost:8080/book/all
+
+<> 2024-01-13T164944.200.json
+<> 2024-01-13T095357.200.json
+<> 2024-01-13T095330.200.json
+<> 2024-01-13T045247.200.json
+<> 2024-01-13T042206.200.json
+
+### gives book details
+GET http://localhost:8080/book/id/1
+
+<> 2024-01-13T164949.200.json
+<> 2024-01-13T095336.200.json
+<> 2024-01-13T042406.200.json
+
+### search through title
+GET http://localhost:8080/book/title/Secret
+
+<> 2024-01-13T164954.200.json
+<> 2024-01-13T095338.200.json
+<> 2024-01-13T042551.200.json
+
+###search through author name
+GET http://localhost:8080/book/name/Paul coelho
+
+<> 2024-01-13T164957.200.json
+<> 2024-01-13T095342.200.json
+<> 2024-01-13T042706.200.json
+
+###Deletes Book by id
+DELETE http://localhost:8080/book/delete/5
+
+<> 2024-01-13T165003.200.json
+<> 2024-01-13T095348.200.json
+
+### Add a book, updates quantity if already exists
+POST http://localhost:8080/book/add
+Content-Type: application/json
+
+{
+  "id": 0,
+  "title": "The Blue Umbrella",
+  "authorName": "Ruskin Bond",
+  "price": 30,
+  "quantity": 10
+}
+
+<> 2024-01-13T165010.200.json
+<> 2024-01-13T165008.200.json
+<> 2024-01-13T095405.200.json
+
+### update Book price
+PUT http://localhost:8080/book/updateBook/1
+Content-Type: application/x-www-form-urlencoded
+
+price = 50
+
+<> 2024-01-13T165017.200.json
+
+### get account details
+GET http://localhost:8080/account/account/1
+
+<> 2024-01-13T165032.200.json
+<> 2024-01-13T045644.200.json
+
+### register new user
+POST http://localhost:8080/account/register
+Content-Type: application/json
+
+{
+  "firstName": "Henry",
+  "lastName": "Jones",
+  "contactNumber": "+44 2346 890423",
+  "address": "12, Boughey road, Stoke-On-Trent, Staffordshire, ST42BQ",
+  "email": "hen1@gmail.com",
+  "password": "hen1",
+  "role": "customer"
+}
+
+<> 2024-01-13T165037.200.json
+
+
+###updates password
+PUT http://localhost:8080/account/updatepassword/5
+Content-Type: application/x-www-form-urlencoded
+
+password = hen2
+
+<> 2024-01-13T165041.200.json
+
+### Updates address
+PUT http://localhost:8080/account/updateaddress/5
+Content-Type: application/x-www-form-urlencoded
+
+address = 3, Boughey road, Stoke-On-Trent, Staffordshire, ST42BQ
+
+<> 2024-01-13T165045.200.json
+
+### deletes account
+DELETE http://localhost:8080/account/delete/5
+
+<> 2024-01-13T165105.200.json
+
+###
+GET http://localhost:8080/order/all
+
+<> 2024-01-13T165110.200.json
+<> 2024-01-13T050056.200.json
+
+###
+GET http://localhost:8080/order/id/1
+
+<> 2024-01-13T165114.200.json
+<> 2024-01-13T050111.200.json
+
+###
+POST http://localhost:8080/order/placeorder
+Content-Type: application/json
+
+{
+  "orderId": 0,
+  "accountId": 3,
+  "orderDetails": [
+    {
+      "bookId": 1,
+      "bookTitle": "Pride And Prejudice",
+      "author": "Jane Austen"
+    }
+  ],
+  "assignedDriverId": 4,
+  "status": "ORDERED"
+}
+
+<> 2024-01-13T165117.200.json
+<> 2024-01-13T051018.200.json
+
+###
+PUT http://localhost:8080/order/deliver/2
+
+<> 2024-01-13T165124.200.json
+
+###
+DELETE http://localhost:8080/order/delete/2
+
+<> 2024-01-13T165129.200.json
+
+###
+POST http://localhost:8080/account/logout/1
+
+###
